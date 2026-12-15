@@ -33,11 +33,20 @@ function actions(g) {
 }
 
 function entry(g, feature = false) {
+  const print = g.play
+    ? `<figure class="ingame">
+        <img src="/assets/${g.id}.webp" width="${g.capture.width}" height="${g.capture.height}" alt=""${feature ? "" : ' loading="lazy"'}>
+        <figcaption>IN THE GAME</figcaption>
+      </figure>`
+    : "";
   return `<article id="${g.id}" aria-labelledby="${g.id}-title">
-    <picture>
-      ${feature ? '<source media="(max-width: 600px)" srcset="/assets/prison-small.webp">' : ""}
-      <img src="/assets/${g.art}.webp" alt="${esc(g.artAlt)}" ${feature ? 'width="1536" height="1024" fetchpriority="high"' : 'width="1200" height="500" loading="lazy"'}>
-    </picture>
+    <div class="poster">
+      <picture>
+        ${feature ? '<source media="(max-width: 600px)" srcset="/assets/prison-small.webp">' : ""}
+        <img src="/assets/${g.art}.webp" alt="${esc(g.artAlt)}" ${feature ? 'width="1536" height="1024" fetchpriority="high"' : 'width="1200" height="500" loading="lazy"'}>
+      </picture>
+      ${print}
+    </div>
     <div class="copy">
       <p class="genre">${g.platform ? icon(g.platform.split(" ")[0]) + esc(g.platform) + " <i></i> " : ""}${esc(g.genre)}</p>
       <h2 id="${g.id}-title">${feature ? esc(g.name).replace(" ", '<span aria-hidden="true" class="tally"></span> <br>') : esc(g.name)}</h2>
