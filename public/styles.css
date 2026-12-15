@@ -189,6 +189,7 @@ h2 {
   color: var(--lilac);
 }
 .actions {
+  flex-wrap: wrap;
   gap: 18px;
   margin-top: 25px;
 }
@@ -296,7 +297,7 @@ footer span {
   color: var(--paper);
   text-decoration: underline;
   text-underline-offset: 0.24em;
-  white-space: nowrap;
+  display: inline-block;
 }
 footer a:hover span {
   color: var(--orange);
