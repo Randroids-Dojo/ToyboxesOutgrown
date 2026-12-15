@@ -22,7 +22,7 @@ Anton sets condensed game titles. Archivo carries body text and controls. The wo
 
 - Original poster illustrations are separate from the game views. [Art briefs](../.prompts/posters.md) record the three compositions. The prison portrait uses the supplied Jax's Jailbreak title capture for character reference.
 - Jax's Jailbreak was built in the designated label clone with Vite, opened locally with `?counts=off`, and captured during the first cellblock encounter. Keep the exact credit and the untagged play address.
-- Flatline was played at its public address on December 14, 2026. The live version calls itself “a hard-boiled mouse story”. A new case led through hand-drawn corridors and doors. Movement, shooting, the map and cheddar pickup worked. The capture shows the first corridor. The older single-room description in the library inventory conflicts with this build. Blood and gibs are from the owner's content note.
+- Flatline was played at its public address on December 14, 2026. The live version calls itself “a hard-boiled mouse story”. A new case led through hand-drawn corridors and doors. Movement, shooting, the map and cheddar pickup worked. The capture shows the first corridor. The older single-room description in the library inventory conflicts with this build. The 2026-07 reboot (Flatline PR #172) has no blood or gibs in its source, so its note says cartoon gun violence, and its README lists touch controls for phones (PRs #173 and #174).
 - Not Again has no playable release in the library review. The cabin is a poster only. Keep the prototype text and omit play controls.
 
 ## Browser checks

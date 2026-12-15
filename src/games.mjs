@@ -30,9 +30,9 @@ export const games = [
     art: "mouse",
     artAlt: "Poster of a mouse detective in a rain-soaked city.",
     intro:
-      "Take a case as a mouse detective. Fight your way through a hand-drawn city maze and collect cheddar along the way.",
-    controls: "Keyboard and mouse in a desktop browser",
-    content: "Gun violence, blood and gibs",
+      "A hard-boiled mouse story. Shoot your way through an endless maze drawn like an old rubber-hose cartoon, then bank your cheddar for upgrades between runs.",
+    controls: "Keyboard and mouse, with touch controls on phones",
+    content: "Cartoon gun violence",
     play: "https://flatline-gamma.vercel.app/",
     capture: {
       width: 1280,
