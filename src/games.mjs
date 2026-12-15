@@ -17,8 +17,8 @@ export const games = [
     credit: "Jax's Jailbreak, a Toyboxes Outgrown game",
     play: "https://jaxs-jailbreak.vercel.app/?ref=toyboxes-outgrown",
     capture: {
-      width: 1120,
-      height: 1590,
+      width: 780,
+      height: 1360,
       alt: "Jax in yellow faces a guard in a cellblock seen from above.",
     },
   },
