@@ -15,7 +15,7 @@ export const games = [
       "Two thumbs. One way out. Break out of B Block, beat the clock through twelve rooms in six wings, then hold the main gate. A new Daily shift waits every day.",
     content: "Guns and blood",
     credit: "Jax's Jailbreak, a Toyboxes Outgrown game",
-    play: "https://jaxs-jailbreak.vercel.app/",
+    play: "https://jaxs-jailbreak.vercel.app/?ref=toyboxes-outgrown",
     capture: {
       width: 1120,
       height: 1590,

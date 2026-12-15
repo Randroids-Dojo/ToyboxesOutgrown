@@ -4,7 +4,7 @@ import { readdir, readFile } from "node:fs/promises";
 
 // Keep the policy independent of the catalog. Never request a game URL here.
 const games = new Map([
-  ["jax", "https://jaxs-jailbreak.vercel.app/"],
+  ["jax", "https://jaxs-jailbreak.vercel.app/?ref=toyboxes-outgrown"],
   ["flatline", "https://flatline-gamma.vercel.app/"],
   ["not-again", null],
 ]);
