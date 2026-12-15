@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 568 122" role="img" aria-label="Toyboxes Outgrown">
+  <title>Toyboxes Outgrown</title>
+  <!-- Split lid and three shards, with a lightning cut in the side. -->
+  <g id="box" fill="#ff642e">
+    <path d="M10 45 0 23l36 14 17 23zm56 14 14-22 42-15-16 25zM13 54l39 14-11 16 14-2-7 36-34-20zm50 14 42-14-6 44-44 21 24-48-16 5z"/>
+    <path d="m32 6 17 8 5 22zm25 31L56 0l21 3zm17-10L92 4l9 9z"/>
+  </g>
+  <g id="letters" transform="translate(120 0) skewX(-10)" fill-rule="evenodd">
+    <g id="toyboxes" transform="translate(18 4)" fill="#fff5de">
+      <path d="M0 0h23v6h-8v17H8V6H0zm33 0h14l5 5v13l-5 5H33l-5-5V5zm2 6v11h10V6zm21-6h8l5 8 5-8h8L72 14v9h-7v-9zm32 0h19l4 4v5l-3 2 4 3v5l-4 4H88zm7 5v4h9V5zm0 9v4h10v-4zm28-14h14l5 5v13l-5 5h-14l-5-5V5zm2 6v11h10V6zm22-6h9l5 7 5-7h9l-9 11 9 12h-9l-5-7-5 7h-9l9-12zm33 0h22v6h-15v3h13v5h-13v3h15v6h-22zm32 0h19v6h-16v3h12l4 4v6l-4 4h-19v-6h16v-3h-12l-4-4V4z"/>
+    </g>
+    <path fill="#ff642e" d="M262 12h145l-5 8H257zm151 0h15l-5 8h-15z"/>
+    <g id="main" transform="translate(18 34)" fill="#ff642e">
+      <path id="o" d="M10 0h29l9 9v65l-10 10H9l-9-9V10zm9 16v52h10V16z"/>
+      <path d="M53 0h19v67h10V0h19v74L91 84H62l-9-9zm52 0h47v17h-14v67h-19V17h-14zm60 0h30l9 9v17h-19V16h-10v52h10V49h-6V34h25v40l-10 10h-29l-9-9V10zm44 0h39l9 9v29l-8 8 9 38h-20l-6-33h-4v33h-19zm19 16v20h10V16z"/>
+      <use href="#o" x="262"/>
+      <path d="M313 0h18l3 45 6-45h15l6 45 3-45h18l-9 84h-21l-5-37-5 37h-21zm72 0h17l12 39V0h16v84h-17l-12-39v39h-16z" />
+    </g>
+  </g>
+</svg>
