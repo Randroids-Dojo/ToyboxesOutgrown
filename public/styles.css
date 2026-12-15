@@ -62,7 +62,6 @@ header p {
 }
 header p b {
   display: block;
-  white-space: nowrap;
   margin-bottom: 2px;
   font:
     400 clamp(1.35rem, 1.9vw, 1.7rem) / 1.1 Anton,
@@ -404,6 +403,10 @@ footer a:hover span {
     font-size: 0.94rem;
     line-height: 1.35;
     max-width: 34ch;
+  }
+  header p b {
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--edge));
   }
   #jax {
     padding-top: min(50vw, 315px);
