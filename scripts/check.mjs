@@ -45,13 +45,15 @@ function decode(value) {
 function checkWords(value, file) {
   const text = value.normalize("NFKC").replace(/\s+/g, " ");
   assert.doesNotMatch(text, /[\u2013\u2014]/u, file);
+  // The site's own address (outgrown.toyboxes.app, the owner's pick) is not label text.
+  const words = text.replace(/https?:\/\/\S+/gi, " ");
   assert.doesNotMatch(
-    text,
+    words,
     /(?<!\bToyboxes )\bOutgrown\b/i,
     `Incomplete label in ${file}: ${text}`,
   );
   assert.doesNotMatch(
-    text,
+    words,
     /\b(?:link\W+outgrown|outgrown\W+link)\b/i,
     `Forbidden word pair in ${file}`,
   );
