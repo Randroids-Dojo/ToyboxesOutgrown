@@ -150,7 +150,7 @@ function markup(source, file) {
   }
   for (const line of [
     "Jax's Jailbreak, a Toyboxes Outgrown game",
-    "Games for teens and adults, some with blood and violence.",
+    "You grew up. So did our games. Original games for teens and adults.",
     "© 2026 Randroid LLC, doing business as Toyboxes Outgrown.",
     "Looking for games for everyone? Visit Toyboxes",
   ])

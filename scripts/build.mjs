@@ -1,5 +1,5 @@
 import { cp, rm, writeFile } from "node:fs/promises";
-import { games, label, audience } from "../src/games.mjs";
+import { games, label, tagline, audience } from "../src/games.mjs";
 
 const esc = (text) =>
   text
@@ -60,12 +60,12 @@ const html = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${label} | Games for teens and adults</title>
-  <meta name="description" content="${audience} Play Jax's Jailbreak on your phone or Flatline on desktop.">
+  <title>${label} | ${audience.slice(0, -1)}</title>
+  <meta name="description" content="${tagline} ${audience} Play Jax's Jailbreak on your phone or Flatline on desktop.">
   <meta name="theme-color" content="#120f20">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${label}">
-  <meta property="og:description" content="${audience}">
+  <meta property="og:description" content="${tagline} ${audience}">
   <meta property="og:image" content="${origin ? new URL(card, origin).href : card}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -78,7 +78,7 @@ const html = `<!doctype html>
 <body>
   <header>
     <h1><img src="/assets/mark.svg" width="568" height="122" alt="${label}"></h1>
-    <p>${audience}</p>
+    <p><b>${tagline}</b> ${audience}</p>
   </header>
   <main>
     ${entry(games[0], true)}

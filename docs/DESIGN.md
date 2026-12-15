@@ -20,9 +20,11 @@ Anton sets condensed game titles. Archivo carries body text and controls. The wo
 
 ## Pictures and copy
 
+- The line is "You grew up. So did our games." It names a stage of life, like the label, never a content state (owner, 2026-12-15: "some with blood and violence" was a terrible tagline). Say who the games are for (teens and adults) and what they are, and leave blood, gore and violence to each game's short content note.
+
 - Original poster illustrations are separate from the game views. [Art briefs](../.prompts/posters.md) record the three compositions. The prison portrait uses the supplied Jax's Jailbreak title capture for character reference.
 - Jax's Jailbreak was built in the designated label clone with Vite, opened locally with `?counts=off`, and captured during the first cellblock encounter. Keep the exact credit and the untagged play address.
-- Flatline was played at its public address on December 14, 2026. The live version calls itself “a hard-boiled mouse story”. A new case led through hand-drawn corridors and doors. Movement, shooting, the map and cheddar pickup worked. The capture shows the first corridor. The older single-room description in the library inventory conflicts with this build. The 2026-07 reboot (Flatline PR #172) has no blood or gibs in its source, so its note says cartoon gun violence, and its README lists touch controls for phones (PRs #173 and #174).
+- Flatline was played at its public address on December 14, 2026. The live version calls itself “a hard-boiled mouse story”. A new case led through hand-drawn corridors and doors. Movement, shooting, the map and cheddar pickup worked. The capture shows the first corridor. The older single-room description in the library inventory conflicts with this build. The 2026-07 reboot (Flatline PR #172) has no blood or gibs in its source, so its note says cartoon shooting, and its README lists touch controls for phones (PRs #173 and #174).
 - Not Again has no playable release in the library review. The cabin is a poster only. Keep the prototype text and omit play controls.
 
 ## Browser checks

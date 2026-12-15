@@ -56,10 +56,19 @@ h1 {
 }
 header p {
   font-size: 1.03rem;
-  max-width: 30ch;
   text-align: right;
   text-wrap: balance;
   color: #eee6f6;
+}
+header p b {
+  display: block;
+  white-space: nowrap;
+  margin-bottom: 2px;
+  font:
+    400 clamp(1.35rem, 1.9vw, 1.7rem) / 1.1 Anton,
+    sans-serif;
+  letter-spacing: 0.01em;
+  color: var(--orange);
 }
 #jax {
   position: relative;

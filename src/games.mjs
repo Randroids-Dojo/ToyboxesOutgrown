@@ -1,6 +1,6 @@
 export const label = "Toyboxes Outgrown";
-export const audience =
-  "Games for teens and adults, some with blood and violence.";
+export const tagline = "You grew up. So did our games.";
+export const audience = "Original games for teens and adults.";
 
 export const games = [
   {
@@ -12,8 +12,8 @@ export const games = [
     artAlt:
       "Poster of Jax looking past a prison watchtower against a blazing orange sun.",
     intro:
-      "Two thumbs, three guns. Fight through twelve timed rooms in six wings, then make a last stand at the main gate.",
-    content: "Guns, blood",
+      "Two thumbs. One way out. Break out of B Block, beat the clock through twelve rooms in six wings, then hold the main gate. A new Daily shift waits every day.",
+    content: "Guns and blood",
     credit: "Jax's Jailbreak, a Toyboxes Outgrown game",
     play: "https://jaxs-jailbreak.vercel.app/",
     capture: {
@@ -30,9 +30,9 @@ export const games = [
     art: "mouse",
     artAlt: "Poster of a mouse detective in a rain-soaked city.",
     intro:
-      "A hard-boiled mouse story. Shoot your way through an endless maze drawn like an old rubber-hose cartoon, then bank your cheddar for upgrades between runs.",
+      "A hard-boiled mouse. A new case. An endless maze drawn like an old rubber-hose cartoon. Shoot your way through, then bank your cheddar for upgrades between runs.",
     controls: "Keyboard and mouse, with touch controls on phones",
-    content: "Cartoon gun violence",
+    content: "Cartoon shooting",
     play: "https://flatline-gamma.vercel.app/",
     capture: {
       width: 1280,
@@ -48,7 +48,7 @@ export const games = [
     artAlt:
       "Poster of zombies approaching a boarded-up cabin in the moonlight.",
     intro:
-      "You wake up in a bare cabin. Board up the openings as zombies come through the trees. Die, wake up and do it again.",
+      "Wake up in a bare cabin. Board up every opening before the zombies come through the trees. Die. Wake up. Do it again.",
     status: "Prototype, not playable yet",
   },
 ];
