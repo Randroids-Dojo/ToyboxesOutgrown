@@ -98,7 +98,7 @@ const html = `<!doctype html>
   </main>
   <footer>
     <a href="https://toyboxes.app/">Looking for games for everyone? <span>Visit Toyboxes</span></a>
-    <p>© 2026 Randroid LLC, doing business as Toyboxes Outgrown.</p>
+    <p>© 2026 Randroid LLC, doing business as Toyboxes Outgrown.<br>Questions or help: toyboxes-outgrown@randroid.dev</p>
   </footer>
 </body>
 </html>\n`;
