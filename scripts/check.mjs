@@ -48,7 +48,7 @@ function checkWords(value, file) {
   // The site's own address (outgrown.toyboxes.app, the owner's pick) and its public contact address are not label text.
   const words = text
     .replace(/https?:\/\/\S+/gi, " ")
-    .replace(/\btoyboxes-outgrown@randroid\.dev\b/gi, " ");
+    .replace(/(?<![\w.+@-])toyboxes-outgrown@randroid\.dev(?![\w@-]|\.\w)/gi, " ");
   assert.doesNotMatch(
     words,
     /(?<!\bToyboxes )\bOutgrown\b/i,
