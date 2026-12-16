@@ -36,6 +36,16 @@ test("the release checks reject bad output without touching the build", async (t
       "toyboxes-outgrown@randroid.dev.example<",
     ],
     [
+      "lookalike contact address, other script",
+      "toyboxes-outgrown@randroid.dev<",
+      "toyboxes-outgrown@randroid.dev.рф<",
+    ],
+    [
+      "contact address inside other text",
+      "<body>",
+      "<body><p>support!toyboxes-outgrown@randroid.dev</p>",
+    ],
+    [
       "unexpected link",
       "<body>",
       '<body><a href="https://example.org/">Other</a>',
