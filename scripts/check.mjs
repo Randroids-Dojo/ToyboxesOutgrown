@@ -45,8 +45,10 @@ function decode(value) {
 function checkWords(value, file) {
   const text = value.normalize("NFKC").replace(/\s+/g, " ");
   assert.doesNotMatch(text, /[\u2013\u2014]/u, file);
-  // The site's own address (outgrown.toyboxes.app, the owner's pick) is not label text.
-  const words = text.replace(/https?:\/\/\S+/gi, " ");
+  // The site's own address (outgrown.toyboxes.app, the owner's pick) and its public contact address are not label text.
+  const words = text
+    .replace(/https?:\/\/\S+/gi, " ")
+    .replace(/\btoyboxes-outgrown@randroid\.dev\b/gi, " ");
   assert.doesNotMatch(
     words,
     /(?<!\bToyboxes )\bOutgrown\b/i,
@@ -152,6 +154,7 @@ function markup(source, file) {
     "Jax's Jailbreak, a Toyboxes Outgrown game",
     "You grew up. So did our games. Original games for teens and adults.",
     "© 2026 Randroid LLC, doing business as Toyboxes Outgrown.",
+    "Questions or help: toyboxes-outgrown@randroid.dev",
     "Looking for games for everyone? Visit Toyboxes",
   ])
     assert(words.replace(/\s+/g, " ").includes(line), `Missing: ${line}`);
