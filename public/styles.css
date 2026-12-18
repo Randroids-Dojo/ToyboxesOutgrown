@@ -319,6 +319,12 @@ button {
   color: var(--lilac);
   font-weight: 750;
 }
+/* Archivo's space is narrow at heavy weights: "Play free" read as one word. */
+.play,
+.genre,
+.status {
+  word-spacing: 0.1em;
+}
 footer {
   padding-block: 26px;
   background: var(--ground) var(--texture);
