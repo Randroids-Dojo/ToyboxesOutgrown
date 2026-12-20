@@ -5,6 +5,7 @@ export const audience = "Original games for teens and adults.";
 export const games = [
   {
     id: "jax",
+    appStore: "https://apps.apple.com/us/app/jaxs-jailbreak/id6847793828",
     name: "Jax's Jailbreak",
     genre: "Top-down shooter",
     platform: "Phone browser",

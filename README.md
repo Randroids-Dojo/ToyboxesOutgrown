@@ -15,3 +15,7 @@ The dev command builds once and serves `dist/` at http://127.0.0.1:5219/. Set `P
 Edit [the catalog](src/games.mjs), [template](scripts/build.mjs) and [styles](public/styles.css). Keep [the checks](scripts/check.mjs) independent of catalog data. They read local files only. Never follow the production play button for Jax's Jailbreak in automated tests. It counts visits.
 
 See [design and verification](docs/DESIGN.md) and [screenshots](docs/shots/).
+
+## App Store badge
+
+[US English black badge](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg) from [Apple's marketing guidelines](https://developer.apple.com/app-store/marketing/guidelines/). The original SVG is stored unchanged at `public/assets/app-store.svg`.
