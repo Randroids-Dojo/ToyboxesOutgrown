@@ -22,8 +22,13 @@ const icon = (name) =>
 
 function actions(g) {
   if (!g.play) return `<p class="status">${esc(g.status)}</p>`;
+  const label = g.appStore ? "<span>Play free <small>in your browser</small></span>" : "Play free";
+  const store = g.appStore
+    ? `<a class="app-store" href="${esc(g.appStore)}" aria-label="Download ${esc(g.name)} on the App Store"><img src="/assets/app-store.svg" width="120" height="40" alt="Download on the App Store"></a>`
+    : "";
   return `<div class="actions">
-    <a class="play" href="${esc(g.play)}" aria-label="Play free, ${esc(g.name)} in your browser">${icon("play")}Play free</a>
+    <a class="play" href="${esc(g.play)}" aria-label="Play free, ${esc(g.name)} in your browser">${icon("play")}${label}</a>
+    ${store}
     <button class="shot" popovertarget="${g.id}-view" aria-label="Screenshot of ${esc(g.name)}">${icon("screen")}Screenshot</button>
   </div>
   <div class="viewer" id="${g.id}-view" popover>
@@ -99,6 +104,7 @@ const html = `<!doctype html>
   <footer>
     <a href="https://toyboxes.app/">Looking for games for everyone? <span>Visit Toyboxes</span></a>
     <p>© 2026 Randroid LLC, doing business as Toyboxes Outgrown.<br>Questions or help: toyboxes-outgrown@randroid.dev</p>
+    <small>Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</small>
   </footer>
 </body>
 </html>\n`;

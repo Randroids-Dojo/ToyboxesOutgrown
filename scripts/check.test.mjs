@@ -20,6 +20,8 @@ test("the release checks reject bad output without touching the build", async (t
   const file = join(dir, "index.html");
   const original = await readFile(file, "utf8");
   for (const [reason, before, after] of [
+    ["wrong App Store listing", "id6847793828", "id6847447649"],
+    ["missing browser label", "in your browser</small>", "</small>"],
     ["incomplete title", "<title>Toyboxes ", "<title>"],
     ["incomplete image label", 'alt="Toyboxes Outgrown"', 'alt="Outgrown"'],
     [
