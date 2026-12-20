@@ -9,6 +9,7 @@ const games = new Map([
   ["not-again", null],
 ]);
 const home = "https://toyboxes.app/";
+const catalog = "https://outgrown.toyboxes.app/";
 const appStore = "https://apps.apple.com/us/app/jaxs-jailbreak/id6847793828";
 const origin =
   process.env.SITE_ORIGIN ||
@@ -87,6 +88,7 @@ function markup(source, file) {
     /<(?:script|iframe|base|object|embed)\b|\son\w+\s*=/i,
   );
   const links = [];
+  const canonicals = [];
   for (const [, name, raw] of clean.matchAll(/<([a-z][\w:-]*)\b([^>]*)>/gi)) {
     const tag = name.toLowerCase();
     const attr = Object.create(null);
@@ -123,6 +125,8 @@ function markup(source, file) {
         `Invalid destination: ${attr.href}`,
       );
       links.push(attr.href);
+    } else if (tag === "link" && attr.rel === "canonical" && file === "/index.html") {
+      canonicals.push(attr.href);
     } else if ("href" in attr) asset(attr.href, file);
     for (const key of ["src", "poster", "xlink:href", "action", "formaction"]) {
       if (key in attr) asset(attr[key], file);
@@ -131,6 +135,8 @@ function markup(source, file) {
       asset(part.trim().split(/\s+/)[0], file);
   }
   if (file !== "/index.html") return;
+  assert.deepEqual(canonicals, [catalog]);
+  assert(clean.includes("<title>Toyboxes Outgrown | Jax's Jailbreak and Flatline</title>"));
   assert.deepEqual(links, [games.get("jax"), appStore, games.get("flatline"), home]);
   assert(clean.includes("Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries."));
   const articles = [
@@ -168,6 +174,16 @@ function markup(source, file) {
 }
 
 assert(files.has("/index.html"), "Build the site first");
+assert.equal(
+  (await readFile("dist/robots.txt", "utf8")).trim().replace(/\r\n/g, "\n"),
+  `User-agent: *\nAllow: /\n\nSitemap: ${catalog}sitemap.xml`,
+);
+assert.equal(
+  (await readFile("dist/sitemap.xml", "utf8")).trim().replace(/>\s+</g, "><"),
+  `<?xml version="1.0" encoding="UTF-8"?>` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` +
+    `<url><loc>${catalog}</loc></url></urlset>`,
+);
 for (const file of files) {
   const buffer = await readFile("dist" + file);
   assert(buffer.length, `Empty file: ${file}`);

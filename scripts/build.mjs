@@ -74,7 +74,8 @@ const html = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${label} | ${audience.slice(0, -1)}</title>
+  <title>${label} | ${games.filter((game) => game.play).map((game) => esc(game.name)).join(" and ")}</title>
+  <link rel="canonical" href="https://outgrown.toyboxes.app/">
   <meta name="description" content="${tagline} ${audience} Play Jax's Jailbreak on your phone or Flatline on desktop.">
   <meta name="theme-color" content="#120f20">
   <meta property="og:type" content="website">

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://outgrown.toyboxes.app/sitemap.xml
