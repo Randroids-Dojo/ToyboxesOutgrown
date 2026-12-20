@@ -23,6 +23,10 @@ test("the release checks reject bad output without touching the build", async (t
     ["wrong App Store listing", "id6847793828", "id6847447649"],
     ["missing browser label", "in your browser</small>", "</small>"],
     ["incomplete title", "<title>Toyboxes ", "<title>"],
+    ["missing game title", "Jax's Jailbreak and Flatline", "Browser games"],
+    ["missing canonical", '<link rel="canonical" href="https://outgrown.toyboxes.app/">', ""],
+    ["preview as canonical", 'rel="canonical" href="https://outgrown.toyboxes.app/"', 'rel="canonical" href="https://preview.invalid/"'],
+    ["duplicate canonical", "</head>", '<link rel="canonical" href="https://outgrown.toyboxes.app/"></head>'],
     ["incomplete image label", 'alt="Toyboxes Outgrown"', 'alt="Outgrown"'],
     [
       "incomplete metadata",
@@ -67,6 +71,15 @@ test("the release checks reject bad output without touching the build", async (t
     assert.throws(check, reason);
   }
   await writeFile(file, original);
+  for (const name of ["robots.txt", "sitemap.xml"]) {
+    const path = join(dir, name);
+    const content = await readFile(path, "utf8");
+    await rm(path);
+    assert.throws(check, (error) => error.stderr.toString().includes(`Missing /${name}`));
+    await writeFile(path, content.replace("outgrown.toyboxes.app", "preview.invalid"));
+    assert.throws(check, `preview host in ${name}`);
+    await writeFile(path, content);
+  }
   for (const dash of ["\u2013", "\u2014"]) {
     await writeFile(join(dir, "extra.txt"), dash);
     assert.throws(check, "unexpected dash");

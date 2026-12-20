@@ -16,6 +16,10 @@ Edit [the catalog](src/games.mjs), [template](scripts/build.mjs) and [styles](pu
 
 See [design and verification](docs/DESIGN.md) and [screenshots](docs/shots/).
 
+## Search
+
+The page title names the playable games. The canonical URL and the single entry in the sitemap always point to the public catalog at https://outgrown.toyboxes.app/, even on preview builds. Keep the sitemap limited to the catalog. The games run on other domains.
+
 ## App Store badge
 
 [US English black badge](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg) from [Apple's marketing guidelines](https://developer.apple.com/app-store/marketing/guidelines/). The original SVG is stored unchanged at `public/assets/app-store.svg`.
