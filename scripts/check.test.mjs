@@ -74,6 +74,8 @@ test("the release checks reject bad output without touching the build", async (t
   for (const name of ["robots.txt", "sitemap.xml"]) {
     const path = join(dir, name);
     const content = await readFile(path, "utf8");
+    await rm(path);
+    assert.throws(check, (error) => error.stderr.toString().includes(`Missing /${name}`));
     await writeFile(path, content.replace("outgrown.toyboxes.app", "preview.invalid"));
     assert.throws(check, `preview host in ${name}`);
     await writeFile(path, content);

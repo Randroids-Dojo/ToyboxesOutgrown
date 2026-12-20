@@ -18,7 +18,7 @@ See [design and verification](docs/DESIGN.md) and [screenshots](docs/shots/).
 
 ## Search
 
-The page title names the playable games. The canonical URL and the single entry in the sitemap always point to the public catalog at https://outgrown.toyboxes.app/, even on preview builds. Keep the sitemap limited to the catalog. The external game links count visits.
+The page title names the playable games. The canonical URL and the single entry in the sitemap always point to the public catalog at https://outgrown.toyboxes.app/, even on preview builds. Keep the sitemap limited to the catalog. The games run on other domains.
 
 ## App Store badge
 

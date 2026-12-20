@@ -174,6 +174,8 @@ function markup(source, file) {
 }
 
 assert(files.has("/index.html"), "Build the site first");
+for (const file of ["/robots.txt", "/sitemap.xml"])
+  assert(files.has(file), `Missing ${file}`);
 assert.equal(
   (await readFile("dist/robots.txt", "utf8")).trim().replace(/\r\n/g, "\n"),
   `User-agent: *\nAllow: /\n\nSitemap: ${catalog}sitemap.xml`,
