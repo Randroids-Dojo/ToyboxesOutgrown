@@ -20,6 +20,8 @@ See [design and verification](docs/DESIGN.md) and [screenshots](docs/shots/).
 
 The page title names the playable games. The canonical URL and the single entry in the sitemap always point to the public catalog at https://outgrown.toyboxes.app/, even on preview builds. Keep the sitemap limited to the catalog. The games run on other domains.
 
-## App Store badge
+## Store badges
 
 [US English black badge](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg) from [Apple's marketing guidelines](https://developer.apple.com/app-store/marketing/guidelines/). The original SVG is stored unchanged at `public/assets/app-store.svg`.
+
+The [Google Play badge](https://toyboxes.app/assets/google-play-badge.png) is the unmodified 646 × 250 US English PNG. At 154 CSS pixels wide its visible artwork matches the 40-pixel App Store badge. Keep Apple first and preserve the Play referrer so Google Play can report catalog visits separately from story visits.

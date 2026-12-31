@@ -21,7 +21,14 @@ test("the release checks reject bad output without touching the build", async (t
   const original = await readFile(file, "utf8");
   for (const [reason, before, after] of [
     ["wrong App Store listing", "id6847793828", "id6847447649"],
-    ["missing browser label", "in your browser</small>", "</small>"],
+    ["wrong Play package", "dev.randroid.jaxsjailbreak", "dev.example.other"],
+    ["wrong Play referrer", "utm_source%3Doutgrown.toyboxes.app", "utm_source%3Dexample.org"],
+    ["missing Play campaign", "%26utm_campaign%3Djax-play-launch", ""],
+    ["missing Play accessible name", "Get Jax's Jailbreak on Google Play", ""],
+    ["missing Play badge", "google-play-badge.png", "app-store.svg"],
+    ["missing Play trademark", "Google Play and the Google Play logo", ""],
+    ["missing demo label", "Play the demo <small>", "Play <small>"],
+    ["missing demo destination", "on CrazyGames</small>", "</small>"],
     ["incomplete title", "<title>Toyboxes ", "<title>"],
     ["missing game title", "Jax's Jailbreak and Flatline", "Browser games"],
     ["missing canonical", '<link rel="canonical" href="https://outgrown.toyboxes.app/">', ""],
@@ -58,10 +65,10 @@ test("the release checks reject bad output without touching the build", async (t
     ],
     [
       "unexpected play query",
-      "jaxs-jailbreak.vercel.app/",
-      "jaxs-jailbreak.vercel.app/?from=site",
+      "crazygames.com/game/jax-s-jailbreak",
+      "crazygames.com/game/jax-s-jailbreak?from=site",
     ],
-    ["wrong game", "flatline-gamma.vercel.app/", "jaxs-jailbreak.vercel.app/"],
+    ["wrong game", "flatline-gamma.vercel.app/", "www.crazygames.com/game/jax-s-jailbreak"],
     ["missing alt", "alt=", "data-alt="],
     ["missing asset", "prison-small.webp", "missing.webp"],
   ]) {

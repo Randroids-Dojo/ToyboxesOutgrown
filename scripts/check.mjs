@@ -4,13 +4,14 @@ import { readdir, readFile } from "node:fs/promises";
 
 // Keep the policy independent of the catalog. Never request a game URL here.
 const games = new Map([
-  ["jax", "https://jaxs-jailbreak.vercel.app/?ref=toyboxes-outgrown"],
+  ["jax", "https://www.crazygames.com/game/jax-s-jailbreak"],
   ["flatline", "https://flatline-gamma.vercel.app/"],
   ["not-again", null],
 ]);
 const home = "https://toyboxes.app/";
 const catalog = "https://outgrown.toyboxes.app/";
 const appStore = "https://apps.apple.com/us/app/jaxs-jailbreak/id6847793828";
+const googlePlay = "https://play.google.com/store/apps/details?id=dev.randroid.jaxsjailbreak&referrer=utm_source%3Doutgrown.toyboxes.app%26utm_medium%3Dreferral%26utm_campaign%3Djax-play-launch";
 const origin =
   process.env.SITE_ORIGIN ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL &&
@@ -121,7 +122,7 @@ function markup(source, file) {
     }
     if (tag === "a") {
       assert(
-        [home, appStore, ...games.values()].includes(attr.href) && attr.href,
+        [home, appStore, googlePlay, ...games.values()].includes(attr.href) && attr.href,
         `Invalid destination: ${attr.href}`,
       );
       links.push(attr.href);
@@ -137,8 +138,9 @@ function markup(source, file) {
   if (file !== "/index.html") return;
   assert.deepEqual(canonicals, [catalog]);
   assert(clean.includes("<title>Toyboxes Outgrown | Jax's Jailbreak and Flatline</title>"));
-  assert.deepEqual(links, [games.get("jax"), appStore, games.get("flatline"), home]);
+  assert.deepEqual(links, [games.get("jax"), appStore, googlePlay, games.get("flatline"), home]);
   assert(clean.includes("Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries."));
+  assert(clean.includes("Google Play and the Google Play logo are trademarks of Google LLC."));
   const articles = [
     ...clean.matchAll(/<article id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g),
   ];
@@ -148,9 +150,13 @@ function markup(source, file) {
   );
   for (const [, id, body] of articles) {
     assert.equal(body.includes(appStore), id === "jax", `App Store link on ${id}`);
+    assert.equal(decode(body).includes(googlePlay), id === "jax", `Google Play link on ${id}`);
     if (id === "jax") {
-      assert(body.includes("Play free <small>in your browser</small>"));
+      assert(body.includes("Play the demo <small>on CrazyGames</small>"));
+      assert(body.includes(`aria-label="Play the demo on CrazyGames for Jax's Jailbreak"`));
       assert(body.includes(`href="${appStore}" aria-label="Download Jax's Jailbreak on the App Store"><img src="/assets/app-store.svg"`));
+      assert(body.includes(`href="${googlePlay.replace("&", "&amp;")}" aria-label="Get Jax's Jailbreak on Google Play"><img src="/assets/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">`));
+      assert(body.indexOf("google-play-badge.png") < body.indexOf('<button class="shot"'));
     }
     const play = games.get(id);
     if (play)
@@ -210,5 +216,5 @@ for (const file of files) {
     asset(ref, file);
 }
 console.log(
-  `Verified ${files.size} files, three games and four destinations.`,
+  `Verified ${files.size} files, three games and five destinations.`,
 );

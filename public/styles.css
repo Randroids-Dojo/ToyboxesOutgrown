@@ -120,6 +120,7 @@ header p b {
 .genre,
 .note,
 .actions,
+.store-badges,
 .play,
 button,
 .viewer > div {
@@ -238,8 +239,15 @@ button {
   line-height: 1.15;
   padding: 8px 18px;
 }
+.store-badges {
+  gap: 10px;
+}
 .app-store img {
-  display: block;
+  width: 120px;
+}
+/* The official PNG includes clear space around the 40px-high artwork. */
+.google-play img {
+  width: 154px;
 }
 .play:hover {
   background: var(--paper);
