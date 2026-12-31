@@ -9,15 +9,16 @@ export const games = [
     googlePlay: "https://play.google.com/store/apps/details?id=dev.randroid.jaxsjailbreak&referrer=utm_source%3Doutgrown.toyboxes.app%26utm_medium%3Dreferral%26utm_campaign%3Djax-play-launch",
     name: "Jax's Jailbreak",
     genre: "Top-down shooter",
-    platform: "Phone browser",
+    platform: "Phone and desktop",
     art: "prison",
     artAlt:
       "Poster of Jax looking past a prison watchtower against a blazing orange sun.",
     intro:
       "Two thumbs. One way out. Break out of B Block, beat the clock through twelve rooms in six wings, then hold the main gate. A new Daily shift waits every day.",
-    content: "Guns and blood",
+    content: "Guns and knives. Blood in the phone apps.",
     credit: "Jax's Jailbreak, a Toyboxes Outgrown game",
-    play: "https://jaxs-jailbreak.vercel.app/?ref=toyboxes-outgrown",
+    play: "https://www.crazygames.com/game/jax-s-jailbreak",
+    demo: "CrazyGames",
     capture: {
       width: 780,
       height: 1360,

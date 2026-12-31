@@ -23,7 +23,12 @@ const icon = (name) =>
 function actions(g) {
   if (!g.play) return `<p class="status">${esc(g.status)}</p>`;
   const hasStores = g.appStore || g.googlePlay;
-  const label = hasStores ? "<span>Play free <small>in your browser</small></span>" : "Play free";
+  const label = g.demo
+    ? `<span>Play the demo <small>on ${esc(g.demo)}</small></span>`
+    : "Play free";
+  const playLabel = g.demo
+    ? `Play the demo on ${esc(g.demo)} for ${esc(g.name)}`
+    : `Play free, ${esc(g.name)} in your browser`;
   const apple = g.appStore
     ? `<a class="app-store" href="${esc(g.appStore)}" aria-label="Download ${esc(g.name)} on the App Store"><img src="/assets/app-store.svg" width="120" height="40" alt="Download on the App Store"></a>`
     : "";
@@ -31,7 +36,7 @@ function actions(g) {
     ? `<a class="google-play" href="${esc(g.googlePlay)}" aria-label="Get ${esc(g.name)} on Google Play"><img src="/assets/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a>`
     : "";
   return `<div class="actions">
-    <a class="play" href="${esc(g.play)}" aria-label="Play free, ${esc(g.name)} in your browser">${icon("play")}${label}</a>
+    <a class="play" href="${esc(g.play)}" aria-label="${playLabel}">${icon("play")}${label}</a>
     ${hasStores ? `<div class="store-badges">${apple}${google}</div>` : ""}
     <button class="shot" popovertarget="${g.id}-view" aria-label="Screenshot of ${esc(g.name)}">${icon("screen")}Screenshot</button>
   </div>
