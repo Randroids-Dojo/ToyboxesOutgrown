@@ -6,6 +6,7 @@ export const games = [
   {
     id: "jax",
     appStore: "https://apps.apple.com/us/app/jaxs-jailbreak/id6847793828",
+    googlePlay: "https://play.google.com/store/apps/details?id=dev.randroid.jaxsjailbreak&referrer=utm_source%3Doutgrown.toyboxes.app%26utm_medium%3Dreferral%26utm_campaign%3Djax-play-launch",
     name: "Jax's Jailbreak",
     genre: "Top-down shooter",
     platform: "Phone browser",

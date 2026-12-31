@@ -21,6 +21,12 @@ test("the release checks reject bad output without touching the build", async (t
   const original = await readFile(file, "utf8");
   for (const [reason, before, after] of [
     ["wrong App Store listing", "id6847793828", "id6847447649"],
+    ["wrong Play package", "dev.randroid.jaxsjailbreak", "dev.example.other"],
+    ["wrong Play referrer", "utm_source%3Doutgrown.toyboxes.app", "utm_source%3Dexample.org"],
+    ["missing Play campaign", "%26utm_campaign%3Djax-play-launch", ""],
+    ["missing Play accessible name", "Get Jax's Jailbreak on Google Play", ""],
+    ["missing Play badge", "google-play-badge.png", "app-store.svg"],
+    ["missing Play trademark", "Google Play and the Google Play logo", ""],
     ["missing browser label", "in your browser</small>", "</small>"],
     ["incomplete title", "<title>Toyboxes ", "<title>"],
     ["missing game title", "Jax's Jailbreak and Flatline", "Browser games"],
